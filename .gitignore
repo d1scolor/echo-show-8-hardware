@@ -1,0 +1,14 @@
+*.ko
+*.o
+*.mod*
+*.so
+*.img
+*.bin
+*.raw
+*.log
+*.dump
+*.pcap
+*.pcapng
+out/
+__pycache__/
+.DS_Store

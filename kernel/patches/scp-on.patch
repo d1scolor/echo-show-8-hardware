@@ -1,0 +1,42 @@
+diff --git a/tools/linux/athena/kernel/dts/mt8183-amazon-athena.dts b/tools/linux/athena/kernel/dts/mt8183-amazon-athena.dts
+index 473f2f4..a3d3797 100644
+--- a/tools/linux/athena/kernel/dts/mt8183-amazon-athena.dts
++++ b/tools/linux/athena/kernel/dts/mt8183-amazon-athena.dts
+@@ -184,6 +184,17 @@
+ 			reg = <0 0x60000000 0 0x100000>;
+ 			no-map;
+ 		};
++
++		/*
++		 * The SCP's memory, as kukui has it, for the co-processor the ISP's driver talks
++		 * to (dip_lab). The same pool and address as the camera's trial kernel that
++		 * ran the ISP on a unit (6.18.56, 2026-12).
++		 */
++		scp_mem: scp-mem@50000000 {
++			compatible = "shared-dma-pool";
++			reg = <0 0x50000000 0 0x2900000>;
++			no-map;
++		};
+ 	};
+ 
+ 	/*
+@@ -641,11 +652,15 @@
+ 	status = "okay";
+ };
+ 
+-/* SCP: Amazon firmware, not the ChromeOS one. Leave off. */
++/*
++ * SCP: on, with ChromeOS's firmware (linux-firmware's mediatek/mt8183/scp.img, shipped with the
++ * modules), which runs the MDP and DIP services the ISP's driver uses. Amazon's own firmware is
++ * not used. Its driver is a module, loaded only while the camera's HD path is up.
++ */
+ &scp {
+-	/* mt8183.dtsi points this at a board-defined pool; none here */
+-	/delete-property/ memory-region;
+-	status = "disabled";
++	memory-region = <&scp_mem>;
++	firmware-name = "mediatek/mt8183/scp.img";
++	status = "okay";
+ };
+ 
+ /*
