@@ -29,8 +29,17 @@ enabled. They work after two steps, which the stock kernel also takes at boot.
 4 x N: write 0 to slot 12 (isolated cores), then 0xff to slot 7 (available cores).
 
 With both done, all eight cores spent about 95% of an idle period in `cpu-sleep`, and
-`cluster-sleep` worked on both clusters. This was tested with a trial module on TECHO5's kernel. No
-driver for it is included here, and we have not measured the saving in watts.
+`cluster-sleep` worked on both clusters. This was tested with a trial module. No driver for it is
+included here, because **the saving is small**. Switching idle off and on, on one unit with its software
+running:
+
+| | Idle off | Idle on | Saving |
+| --- | ---: | ---: | ---: |
+| Screen off | 2.00, 2.00 W | 1.95, 1.94 W | about 0.055 W |
+| Screen on, full brightness | 4.46, 4.39 W | 4.40, 4.32 W | about 0.03 W, within the noise |
+
+The cores were in deep idle 70 to 76% of the time. It ran for about 10 minutes without a hang, so
+long-term stability is not known.
 
 **CPU hotplug is one-way.** A core can be taken offline, but bringing it back times out after about
 5 seconds, even with the steps above. The secure firmware reports success and the core never runs
